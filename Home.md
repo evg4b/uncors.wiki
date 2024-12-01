@@ -11,7 +11,7 @@
 
 Introducing UNCORS, a simple and powerful dev tool for HTTP/HTTPS proxying and CORS header replacement. With its core
 features, including HTTPS support, wildcard host mapping, request/response mocking, and comprehensive proxy
-functionality, UNCORS improve your development workflow. Stay ahead with upcoming features like static file serving and
+functionality, UNCORS improves your development workflow. Stay ahead with upcoming features like static file serving and
 response caching.
 
 ## List of core features
@@ -20,7 +20,7 @@ response caching.
 - [HTTPS support](./2.%20Configuration#https-configuration)
 - [Wildcard host mapping](./2.%20Configuration#wilcard-mapping)
 - [HTTP/HTTPS proxy support](./2.%20Configuration#proxy-configuration)
-- [Response mocking](./3.%20Response%20mocksing)
+- [Response mocking](./3.%20Response%20mocking)
 - [Static file serving](./4.%20Static%20file%20serving)
 - [Response caching](./5.%20Response%20caching)
 
@@ -31,9 +31,9 @@ due to CORS privacy policy. This functionality proves valuable during applicatio
 the need to run the backend locally. A notable feature of this tool is its support for local domains and the ability to
 map domains using wildcards.
 
-## ⚠️ Caution
-
-Please be aware that the modification or replacement of CORS headers may introduce potential security vulnerabilities.
-This tool is specifically engineered to optimize the development and testing workflow and is not intended for use in a
-production environment or as a remote proxy server. It has not undergone a thorough security review; therefore, caution
-should be exercised when utilizing it.
+> [!Caution]
+>
+> Please be aware that the modification or replacement of CORS headers may introduce potential security vulnerabilities.
+> This tool is specifically engineered to optimize the development and testing workflow and is not intended for use in a
+> production environment or as a remote proxy server. It has not undergone a thorough security review; therefore, caution
+> should be exercised when utilizing it.
