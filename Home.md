@@ -31,8 +31,7 @@ due to CORS privacy policy. This functionality proves valuable during applicatio
 the need to run the backend locally. A notable feature of this tool is its support for local domains and the ability to
 map domains using wildcards.
 
-> [!Caution]
->
+> [!CAUTION]
 > Please be aware that the modification or replacement of CORS headers may introduce potential security vulnerabilities.
 > This tool is specifically engineered to optimize the development and testing workflow and is not intended for use in a
 > production environment or as a remote proxy server. It has not undergone a thorough security review; therefore, caution
