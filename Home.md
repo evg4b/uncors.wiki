@@ -23,6 +23,7 @@ response caching.
 - [Response mocking](./3.%20Response%20mocking)
 - [Static file serving](./4.%20Static%20file%20serving)
 - [Response caching](./5.%20Response%20caching)
+- [Request rewriting](./6.%20Request%20rewriting)
 
 ## The main idea
 
