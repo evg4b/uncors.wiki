@@ -4,7 +4,7 @@
     <img alt="UNCORS logo" width="60%" src="https://raw.githubusercontent.com/evg4b/uncors/main/.github/logo.png">
   </a>
   <br />
-  <span>version: 0.3.0</span>
+  <span>version: 0.5.0</span>
 </p>
 
 ## Introduction
