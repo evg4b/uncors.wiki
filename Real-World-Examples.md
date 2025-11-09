@@ -1,5 +1,3 @@
-# Real-World Examples
-
 This guide provides practical, copy-paste ready examples for common UNCORS use cases.
 
 ## Frontend Development with Backend API

@@ -1,5 +1,3 @@
-# Migration Guide
-
 This guide helps you migrate your UNCORS configuration files to the latest version. Breaking changes are documented here with examples showing how to update your configuration.
 
 ## Version 0.5.x to 0.6.x
