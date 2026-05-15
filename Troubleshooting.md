@@ -4,11 +4,11 @@ This guide helps you diagnose and resolve common issues when using UNCORS.
 
 Before diving into specific issues, verify these basics:
 
-- [ ] UNCORS is running and showing no startup errors
-- [ ] Your hosts file contains the correct domain mapping to `127.0.0.1`
-- [ ] The port in your UNCORS configuration matches the port you're accessing
-- [ ] Your browser/client is not using a proxy that bypasses localhost
-- [ ] CORS errors are actually UNCORS-related (check browser console)
+ - [ ] UNCORS is running and showing no startup errors
+ - [ ] Your hosts file contains the correct domain mapping to `127.0.0.1`
+ - [ ] The port in your UNCORS configuration matches the port you're accessing
+ - [ ] Your browser/client is not using a proxy that bypasses localhost
+ - [ ] CORS errors are actually UNCORS-related (check browser console)
 
 ---
 
@@ -16,8 +16,8 @@ Before diving into specific issues, verify these basics:
 
 **Symptoms:**
 
-- Browser shows "Connection refused" or "Cannot connect"
-- `curl` returns "Failed to connect to [domain]"
+ - Browser shows "Connection refused" or "Cannot connect"
+ - `curl` returns "Failed to connect to [domain]"
 
 **1. UNCORS is not running**
 
@@ -56,7 +56,8 @@ cat /etc/hosts | grep api.local
 Get-Content C:\Windows\System32\drivers\etc\hosts | Select-String api.local
 ```
 
-Expected output: `127.0.0.1 api.local`. If missing, see [Installation → Hosts File Setup](Installation#post-installation-hosts-file-setup).
+Expected output: `127.0.0.1 api.local`. If missing, see [Installation → Hosts
+File Setup](Installation#post-installation-hosts-file-setup).
 
 **4. DNS cache not flushed**
 
@@ -81,9 +82,9 @@ ipconfig /flushdns
 
 **Symptoms:**
 
-- "NET::ERR_CERT_INVALID" in browser
-- "SSL certificate problem" in curl
-- "Unable to verify the first certificate"
+ - "NET::ERR_CERT_INVALID" in browser
+ - "SSL certificate problem" in curl
+ - "Unable to verify the first certificate"
 
 **1. CA certificate not generated**
 
@@ -119,8 +120,8 @@ certutil -addstore -user "Root" %USERPROFILE%\.config\uncors\ca.crt
 
 Firefox maintains its own certificate store:
 
-1. Settings → Privacy & Security → Certificates → View Certificates
-2. Import `~/.config/uncors/ca.crt` under the "Authorities" tab
+ 1. Settings → Privacy & Security → Certificates → View Certificates
+ 2. Import `~/.config/uncors/ca.crt` under the "Authorities" tab
 
 **4. CA certificate expired**
 
@@ -147,8 +148,8 @@ curl -k https://api.local:8443/
 
 **Symptoms:**
 
-- Browser console shows CORS errors despite using UNCORS
-- "Access-Control-Allow-Origin" header errors
+ - Browser console shows CORS errors despite using UNCORS
+ - "Access-Control-Allow-Origin" header errors
 
 **1. Request not going through UNCORS**
 
@@ -160,7 +161,8 @@ uncors --config .uncors.yaml --debug
 
 **2. OPTIONS request being forwarded instead of handled**
 
-By default, UNCORS handles OPTIONS requests locally. If disabled, the upstream server must handle them:
+By default, UNCORS handles OPTIONS requests locally. If disabled, the upstream
+server must handle them:
 
 ```yaml
 mappings:
@@ -187,7 +189,8 @@ mocks:
 
 **4. Browser cache contains old CORS responses**
 
-Clear browser cache (Chrome: `Ctrl+Shift+Delete`, macOS: `Cmd+Shift+Delete`) or use an incognito/private window.
+Clear browser cache (Chrome: `Ctrl+Shift+Delete`, macOS: `Cmd+Shift+Delete`) or
+use an incognito/private window.
 
 ---
 
@@ -195,9 +198,9 @@ Clear browser cache (Chrome: `Ctrl+Shift+Delete`, macOS: `Cmd+Shift+Delete`) or 
 
 **Symptoms:**
 
-- UNCORS starts but doesn't apply configuration
-- "No mappings configured" error
-- Configuration changes not taking effect
+ - UNCORS starts but doesn't apply configuration
+ - "No mappings configured" error
+ - Configuration changes not taking effect
 
 **1. Wrong configuration file path**
 
@@ -222,9 +225,9 @@ python3 -c "import yaml; yaml.safe_load(open('.uncors.yaml'))"
 
 Common YAML mistakes:
 
-- Incorrect indentation (use spaces, not tabs)
-- Missing colons after keys
-- Unquoted special characters
+ - Incorrect indentation (use spaces, not tabs)
+ - Missing colons after keys
+ - Unquoted special characters
 
 **3. Configuration not reloaded after changes**
 
@@ -241,8 +244,8 @@ uncors --config .uncors.yaml
 
 **Symptoms:**
 
-- Mock responses not returned
-- Requests still going to the upstream server
+ - Mock responses not returned
+ - Requests still going to the upstream server
 
 **1. Path doesn't match exactly**
 
@@ -294,8 +297,8 @@ ls -l ./mock-data.json
 
 **Symptoms:**
 
-- 404 errors when accessing static files
-- Files not loaded from local directory
+ - 404 errors when accessing static files
+ - Files not loaded from local directory
 
 **1. Directory path incorrect**
 
@@ -341,8 +344,8 @@ statics:
 
 **Symptoms:**
 
-- UNCORS process consuming excessive resources
-- System slowdown when UNCORS is running
+ - UNCORS process consuming excessive resources
+ - System slowdown when UNCORS is running
 
 **1. Cache growing too large**
 
@@ -378,8 +381,8 @@ cache:
 
 **Symptoms:**
 
-- Requests fail with proxy errors
-- "Proxy connection failed"
+ - Requests fail with proxy errors
+ - "Proxy connection failed"
 
 **1. Proxy URL format incorrect**
 
@@ -395,7 +398,8 @@ curl -x http://proxy.example.com:8080 https://google.com
 
 **2. Environment variables conflicting**
 
-UNCORS reads system proxy environment variables by default. Unset them if needed:
+UNCORS reads system proxy environment variables by default. Unset them if
+needed:
 
 ```bash
 unset HTTP_PROXY HTTPS_PROXY http_proxy https_proxy
@@ -460,7 +464,7 @@ ls -l ~/scripts/handler.lua
 
 **Slow response times:**
 
-1. Enable caching for frequently accessed resources
+ 1. Enable caching for frequently accessed resources
 
 ```yaml
 cache-config:
@@ -474,13 +478,13 @@ mappings:
       - /api/**
 ```
 
-2. Check upstream server response time directly
+ 2. Check upstream server response time directly
 
 ```bash
 time curl https://api.example.com/endpoint
 ```
 
-3. Ensure the upstream server supports compression (gzip, br)
+ 3. Ensure the upstream server supports compression (gzip, br)
 
 ---
 
@@ -500,31 +504,36 @@ uncors --version
 
 ### Report Issues
 
-If you've tried the above and still have problems, create an issue at [GitHub Issues](https://github.com/evg4b/uncors/issues) with:
+If you've tried the above and still have problems, create an issue at [GitHub
+Issues](https://github.com/evg4b/uncors/issues) with:
 
-- UNCORS version (`uncors --version`)
-- Operating system
-- Configuration file (with sensitive values removed)
-- Debug logs
-- Steps to reproduce
+ - UNCORS version (`uncors --version`)
+ - Operating system
+ - Configuration file (with sensitive values removed)
+ - Debug logs
+ - Steps to reproduce
 
 ### Community Resources
 
-- [GitHub Repository](https://github.com/evg4b/uncors)
-- [Issue Tracker](https://github.com/evg4b/uncors/issues)
+ - [GitHub Repository](https://github.com/evg4b/uncors)
+ - [Issue Tracker](https://github.com/evg4b/uncors/issues)
 
 ---
 
 ## Prevention Best Practices
 
-1. **Always use debug mode during initial setup** to see what requests are being handled
-2. **Validate your YAML** before starting - syntax errors produce confusing startup behavior
-3. **Keep UNCORS updated:**
+ 1. **Always use debug mode during initial setup** to see what requests are
+    being handled
+ 2. **Validate your YAML** before starting - syntax errors produce confusing
+    startup behavior
+ 3. **Keep UNCORS updated:**
 
 ```bash
 brew upgrade evg4b/tap/uncors   # Homebrew
 npm update -g uncors            # NPM
 ```
 
-4. **Document your setup** - note hosts file entries, certificate locations, and config paths
-5. **Version control your configuration** - commit `.uncors.yaml` alongside your project
+ 4. **Document your setup** - note hosts file entries, certificate locations,
+    and config paths
+ 5. **Version control your configuration** - commit `.uncors.yaml` alongside
+    your project

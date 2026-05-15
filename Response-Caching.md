@@ -1,11 +1,13 @@
-UNCORS provides response caching to optimize development workflows by reducing latency for expensive or frequently repeated requests. Cache entries are matched using URL glob patterns.
+UNCORS provides response caching to optimize development workflows by reducing
+latency for expensive or frequently repeated requests. Cache entries are matched
+using URL glob patterns.
 
 **Benefits:**
 
-- Faster response times for repeated requests
-- Reduced load on upstream servers during development
-- Improved performance when working with slow APIs
-- Useful for caching heavy computations or large datasets
+ - Faster response times for repeated requests
+ - Reduced load on upstream servers during development
+ - Improved performance when working with slow APIs
+ - Useful for caching heavy computations or large datasets
 
 **Configuration:**
 
@@ -22,22 +24,23 @@ mappings:
 
 ## Pattern Syntax
 
-Cache patterns use glob syntax to match URL paths. The following special characters are supported:
+Cache patterns use glob syntax to match URL paths. The following special
+characters are supported:
 
-| Special Term  | Meaning                                                                                                   |
-| ------------- | --------------------------------------------------------------------------------------------------------- |
-| `*`           | Matches any sequence of non-path-separators                                                               |
-| `/**/`        | Matches zero or more directories                                                                          |
-| `?`           | Matches any single non-path-separator character                                                           |
-| `[class]`     | Matches any single non-path-separator character against a class of characters (see [Character Classes](#character-classes)) |
-| `{alt1,...}`  | Matches a sequence of characters if one of the comma-separated alternatives matches                       |
+| Special Term | Meaning                                                                                                                     |
+| ------------ | --------------------------------------------------------------------------------------------------------------------------- |
+| `*`          | Matches any sequence of non-path-separators                                                                                 |
+| `/**/`       | Matches zero or more directories                                                                                            |
+| `?`          | Matches any single non-path-separator character                                                                             |
+| `[class]`    | Matches any single non-path-separator character against a class of characters (see [Character Classes](#character-classes)) |
+| `{alt1,...}` | Matches a sequence of characters if one of the comma-separated alternatives matches                                         |
 
 **Important notes:**
 
-- Escape special characters with backslash: `\*`, `\?`, `\[`
-- Double star `**` must be surrounded by path separators: `/**/`
-- Incorrect: `path/to/**.txt` (acts like `path/to/*.txt`)
-- Correct: `path/to/**/*.txt` (matches files in subdirectories)
+ - Escape special characters with backslash: `\*`, `\?`, `\[`
+ - Double star `**` must be surrounded by path separators: `/**/`
+ - Incorrect: `path/to/**.txt` (acts like `path/to/*.txt`)
+ - Correct: `path/to/**/*.txt` (matches files in subdirectories)
 
 ### Character Classes
 
@@ -47,7 +50,7 @@ Character classes match single characters against a set or range:
 | ---------- | ------------------------------------------------------------- |
 | `[abc]`    | Matches any single character within the set                   |
 | `[a-z]`    | Matches any single character in the range                     |
-| `[^class]` | Matches any single character which does _not_ match the class |
+| `[^class]` | Matches any single character which does *not* match the class |
 | `[!class]` | Same as `^`: negates the class                                |
 
 ## Global Cache Configuration
@@ -69,20 +72,23 @@ cache-config:
 | `expiration-time` | duration | `30m`       | Time until a cached response is evicted            |
 | `max-size`        | integer  | `104857600` | Maximum total cache size in bytes (default 100 MB) |
 
-**Duration format:** `<number><unit>` where unit is `s` (seconds), `m` (minutes), or `h` (hours)
+**Duration format:** `<number><unit>` where unit is `s` (seconds), `m`
+(minutes), or `h` (hours)
 
 **Examples:**
 
-- `30s` - 30 seconds
-- `5m` - 5 minutes
-- `2h` - 2 hours
-- `1h 30m` - 1 hour 30 minutes
+ - `30s` - 30 seconds
+ - `5m` - 5 minutes
+ - `2h` - 2 hours
+ - `1h 30m` - 1 hour 30 minutes
 
 ### Cache Lifecycle
 
-1. **Hit** - Response is returned immediately from cache
-2. **Miss** - Request is forwarded to the upstream server; response is stored in cache
-3. **Evicted** (after `expiration-time` or when `max-size` is reached) - Cache entry is removed; next request fetches fresh data from upstream
+ 1. **Hit** - Response is returned immediately from cache
+ 2. **Miss** - Request is forwarded to the upstream server; response is stored
+    in cache
+ 3. **Evicted** (after `expiration-time` or when `max-size` is reached) - Cache
+    entry is removed; next request fetches fresh data from upstream
 
 ## Examples
 

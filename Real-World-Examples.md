@@ -1,8 +1,10 @@
-This guide provides practical, copy-paste ready examples for common UNCORS use cases.
+This guide provides practical, copy-paste ready examples for common UNCORS use
+cases.
 
 ## Frontend Development with Backend API
 
-**Scenario:** You're developing a React/Vue/Angular app locally that needs to connect to a remote API, but CORS blocks requests.
+**Scenario:** You're developing a React/Vue/Angular app locally that needs to
+connect to a remote API, but CORS blocks requests.
 
 **1. Hosts file (`/etc/hosts` or `C:\Windows\System32\drivers\etc\hosts`):**
 
@@ -43,15 +45,16 @@ fetch("http://app.local:3000/api/users")
 
 **Benefits:**
 
-- No CORS errors
-- No backend modifications needed
-- Works with any frontend framework
+ - No CORS errors
+ - No backend modifications needed
+ - Works with any frontend framework
 
 ---
 
 ## Microservices Development
 
-**Scenario:** You're working on a microservices architecture and want to route different paths to different services locally.
+**Scenario:** You're working on a microservices architecture and want to route
+different paths to different services locally.
 
 **Hosts file:**
 
@@ -99,7 +102,8 @@ curl http://gateway.local:8000/payments/process
 
 ## API Mocking for Testing
 
-**Scenario:** You need to test frontend behavior with different API responses without affecting the real backend.
+**Scenario:** You need to test frontend behavior with different API responses
+without affecting the real backend.
 
 **Hosts file:**
 
@@ -194,7 +198,8 @@ curl "http://api.test:3000/api/posts?page=1"
 
 ## Local Development with Production APIs
 
-**Scenario:** You want to use production APIs but override specific endpoints with local data for testing.
+**Scenario:** You want to use production APIs but override specific endpoints
+with local data for testing.
 
 **Hosts file:**
 
@@ -255,7 +260,8 @@ curl http://dev.local:4000/assets/logo.png
 
 ## SPA Development with API Proxying
 
-**Scenario:** You're building a Single-Page Application and need both local file serving and API proxying.
+**Scenario:** You're building a Single-Page Application and need both local file
+serving and API proxying.
 
 **Hosts file:**
 
@@ -307,17 +313,19 @@ open http://app.local:3000
 
 **Request routing:**
 
-- `http://app.local:3000/` → Serves `dist/index.html`
-- `http://app.local:3000/dashboard` → Serves `dist/index.html` (SPA routing)
-- `http://app.local:3000/assets/logo.png` → Serves `dist/assets/logo.png`
-- `http://app.local:3000/api/health` → Returns mock response
-- `http://app.local:3000/api/users` → Proxies to `https://api.backend.com/api/users`
+ - `http://app.local:3000/` → Serves `dist/index.html`
+ - `http://app.local:3000/dashboard` → Serves `dist/index.html` (SPA routing)
+ - `http://app.local:3000/assets/logo.png` → Serves `dist/assets/logo.png`
+ - `http://app.local:3000/api/health` → Returns mock response
+ - `http://app.local:3000/api/users` → Proxies to
+   `https://api.backend.com/api/users`
 
 ---
 
 ## Multi-Environment Setup
 
-**Scenario:** You need to switch between dev, staging, and production APIs easily.
+**Scenario:** You need to switch between dev, staging, and production APIs
+easily.
 
 **Hosts file:**
 
@@ -379,7 +387,8 @@ alias uncors-prod='uncors --config .uncors.prod.yaml'
 
 ## GraphQL API Development
 
-**Scenario:** You're developing a GraphQL client and need to mock GraphQL responses.
+**Scenario:** You're developing a GraphQL client and need to mock GraphQL
+responses.
 
 **Hosts file:**
 
@@ -486,13 +495,15 @@ ws.onmessage = (event) => {
 ```
 
 > [!NOTE]
-> UNCORS transparently proxies WebSocket upgrade requests. No special configuration is needed beyond the standard HTTP mapping.
+> UNCORS transparently proxies WebSocket upgrade requests. No special
+> configuration is needed beyond the standard HTTP mapping.
 
 ---
 
 ## Development Team Setup
 
-**Scenario:** Your team needs a standardized UNCORS setup for consistent development environments.
+**Scenario:** Your team needs a standardized UNCORS setup for consistent
+development environments.
 
 **Project structure:**
 
@@ -565,13 +576,15 @@ cd my-project
 
 ## Best Practices
 
-1. **Use descriptive domain names** - `app.local`, `api.local`, not `test1.local`
-2. **Document hosts file entries** - keep a README with required entries
-3. **Version control configuration** - commit `.uncors.yaml` to git
-4. **Environment-specific configs** - use separate files for dev/staging/prod
-5. **Mock slow endpoints** - improve developer experience with instant responses
-6. **Cache static data** - reduce upstream load and improve speed
-7. **Use scripts for complex logic** - keep configuration files simple
+ 1. **Use descriptive domain names** - `app.local`, `api.local`, not
+    `test1.local`
+ 2. **Document hosts file entries** - keep a README with required entries
+ 3. **Version control configuration** - commit `.uncors.yaml` to git
+ 4. **Environment-specific configs** - use separate files for dev/staging/prod
+ 5. **Mock slow endpoints** - improve developer experience with instant
+    responses
+ 6. **Cache static data** - reduce upstream load and improve speed
+ 7. **Use scripts for complex logic** - keep configuration files simple
 
 ---
 
@@ -648,9 +661,9 @@ mappings:
 
 For more details on any of these features, see:
 
-- [Configuration](Configuration)
-- [Response Mocking](Response-Mocking)
-- [Static File Serving](Static-File-Serving)
-- [Script Handler](Script-Handler)
-- [Request Rewriting](Request-Rewriting)
-- [Response Caching](Response-Caching)
+ - [Configuration](Configuration)
+ - [Response Mocking](Response-Mocking)
+ - [Static File Serving](Static-File-Serving)
+ - [Script Handler](Script-Handler)
+ - [Request Rewriting](Request-Rewriting)
+ - [Response Caching](Response-Caching)

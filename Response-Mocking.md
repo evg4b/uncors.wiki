@@ -1,12 +1,16 @@
-The mocking system allows you to simulate API responses for specific endpoints during development and testing. Mock responses can be filtered by path, HTTP method, query parameters, and headers using the [gorilla/mux route matching system](https://github.com/gorilla/mux#matching-routes).
+The mocking system allows you to simulate API responses for specific endpoints
+during development and testing. Mock responses can be filtered by path, HTTP
+method, query parameters, and headers using the [gorilla/mux route matching
+system](https://github.com/gorilla/mux#matching-routes).
 
 **Key features:**
 
-- **Path-based matching** - define which URLs to intercept
-- **Method-specific** - target specific HTTP methods (GET, POST, etc.)
-- **Query parameter filtering** - match requests with specific query strings
-- **Header matching** - filter by HTTP headers
-- **Configurable responses** - control status codes, headers, delays, and content
+ - **Path-based matching** - define which URLs to intercept
+ - **Method-specific** - target specific HTTP methods (GET, POST, etc.)
+ - **Query parameter filtering** - match requests with specific query strings
+ - **Header matching** - filter by HTTP headers
+ - **Configurable responses** - control status codes, headers, delays, and
+   content
 
 **Configuration structure:**
 
@@ -46,7 +50,8 @@ path: /users/{id}             # Variable segment
 path: /posts/{postId}/comments/{commentId}  # Multiple variables
 ```
 
-Variable segments (e.g., `{id}`) match any value in that position. A request to `/users/123` matches `/users/{id}`.
+Variable segments (e.g., `{id}`) match any value in that position. A request to
+`/users/123` matches `/users/{id}`.
 
 ### Method (Optional)
 
@@ -96,7 +101,7 @@ Define the response returned when a mock is triggered.
 | `raw`     | string  | Conditional\* | -       | Raw response content                       |
 | `file`    | string  | Conditional\* | -       | Path to file containing response content   |
 
-**\*One of `raw` or `file` must be specified.**
+***One of `raw` or `file` must be specified.**
 
 ### Status Code
 
@@ -118,18 +123,19 @@ response:
 
 ### Delay
 
-Simulate network latency or slow endpoints. Format: `<number><unit> [<number><unit> ...]`
+Simulate network latency or slow endpoints. Format:
+`<number><unit> [<number><unit> ...]`
 
 **Supported units:**
 
-| Unit       | Meaning      |
-| ---------- | ------------ |
-| `ns`       | Nanoseconds  |
-| `us`/`µs`  | Microseconds |
-| `ms`       | Milliseconds |
-| `s`        | Seconds      |
-| `m`        | Minutes      |
-| `h`        | Hours        |
+| Unit      | Meaning      |
+| --------- | ------------ |
+| `ns`      | Nanoseconds  |
+| `us`/`µs` | Microseconds |
+| `ms`      | Milliseconds |
+| `s`       | Seconds      |
+| `m`       | Minutes      |
+| `h`       | Hours        |
 
 **Examples:**
 
@@ -159,4 +165,5 @@ response:
 
 ## Dynamic Responses
 
-For dynamic responses including request-dependent data, use the Script Handler (see [Script Handler documentation](Script-Handler) for details).
+For dynamic responses including request-dependent data, use the Script Handler
+(see [Script Handler documentation](Script-Handler) for details).

@@ -1,24 +1,31 @@
-UNCORS supports two configuration methods: command-line arguments and configuration files. When both are used, CLI arguments take precedence and override settings defined in the configuration file.
+UNCORS supports two configuration methods: command-line arguments and
+configuration files. When both are used, CLI arguments take precedence and
+override settings defined in the configuration file.
 
-The configuration system is built around the concept of host mappings, which translate local domains (defined in your hosts file) to external domains. Settings are organized into two levels:
+The configuration system is built around the concept of host mappings, which
+translate local domains (defined in your hosts file) to external domains.
+Settings are organized into two levels:
 
-- **Global Configuration** - settings that apply to all mappings and control core server behavior
-- **Mapping Configuration** - settings specific to individual host mappings that determine how requests are handled
+ - **Global Configuration** - settings that apply to all mappings and control
+   core server behavior
+ - **Mapping Configuration** - settings specific to individual host mappings
+   that determine how requests are handled
 
 ## Table of Contents
 
-- [Quick Reference](#quick-reference)
-- [Command-Line Options](#command-line-options)
-- [Configuration File](#configuration-file)
-- [Global Configuration Properties](#global-configuration-properties)
-- [Mapping Configuration](#mapping-configuration)
-  - [OPTIONS Request Handling](#options-request-handling)
-  - [Protocol Scheme Mapping](#protocol-scheme-mapping)
-  - [Named Placeholder Mapping](#named-placeholder-mapping)
-  - [Simplified Syntax](#simplified-syntax)
-- [HAR Recording](#har-recording)
-- [HTTPS Configuration](#https-configuration)
-- [Proxy Configuration](#proxy-configuration)
+ - [Quick Reference](#quick-reference)
+ - [Command-Line Options](#command-line-options)
+ - [Configuration File](#configuration-file)
+ - [Global Configuration Properties](#global-configuration-properties)
+ - [Mapping Configuration](#mapping-configuration)
+   
+    - [OPTIONS Request Handling](#options-request-handling)
+    - [Protocol Scheme Mapping](#protocol-scheme-mapping)
+    - [Named Placeholder Mapping](#named-placeholder-mapping)
+    - [Simplified Syntax](#simplified-syntax)
+ - [HAR Recording](#har-recording)
+ - [HTTPS Configuration](#https-configuration)
+ - [Proxy Configuration](#proxy-configuration)
 
 ## Quick Reference
 
@@ -74,7 +81,8 @@ Configure the UNCORS proxy server using the following command-line parameters:
 | `--from`  | `-f`  | Source host with protocol and port (e.g., `http://localhost:8080`). Port defaults to 80 for HTTP and 443 for HTTPS if not specified |
 | `--to`    | `-t`  | Target host with protocol to proxy requests to (e.g., `https://api.example.com`)                                                    |
 
-Multiple `--from`/`--to` pairs can be specified to define additional mappings. Each mapping can use a different port by specifying it in the URL.
+Multiple `--from`/`--to` pairs can be specified to define additional mappings.
+Each mapping can use a different port by specifying it in the URL.
 
 ### Global Configuration
 
@@ -89,7 +97,8 @@ Multiple `--from`/`--to` pairs can be specified to define additional mappings. E
 
 ## Configuration File
 
-UNCORS uses YAML format for configuration files. Below is a comprehensive example demonstrating all available options:
+UNCORS uses YAML format for configuration files. Below is a comprehensive
+example demonstrating all available options:
 
 ```yaml
 # Global configuration
@@ -138,7 +147,9 @@ mappings:
 
 ## Mapping Configuration
 
-The `mappings` section defines how UNCORS routes and handles requests. Each entry specifies a source and destination host pair along with optional processing rules:
+The `mappings` section defines how UNCORS routes and handles requests. Each
+entry specifies a source and destination host pair along with optional
+processing rules:
 
 ```yaml
 mappings:
@@ -149,14 +160,20 @@ mappings:
     scripts: [...]
 ```
 
-This configuration forwards all requests from `http://localhost:8080` to `https://github.com`. The port is specified in the `from` URL and defaults to 80 for HTTP and 443 for HTTPS if omitted. Additional features like mocking, static file serving, and scripting can be configured per mapping. See [Response Mocking](Response-Mocking), [Static File Serving](Static-File-Serving), and [Script Handler](Script-Handler) for details.
+This configuration forwards all requests from `http://localhost:8080` to
+`https://github.com`. The port is specified in the `from` URL and defaults to 80
+for HTTP and 443 for HTTPS if omitted. Additional features like mocking, static
+file serving, and scripting can be configured per mapping. See [Response
+Mocking](Response-Mocking), [Static File Serving](Static-File-Serving), and
+[Script Handler](Script-Handler) for details.
 
 ### OPTIONS Request Handling
 
-By default, UNCORS intercepts and handles `OPTIONS` requests locally to facilitate CORS preflight checks. The default response includes:
+By default, UNCORS intercepts and handles `OPTIONS` requests locally to
+facilitate CORS preflight checks. The default response includes:
 
-- `Access-Control-Allow-Origin: *`
-- `Access-Control-Allow-Methods: GET, POST, PUT, DELETE, PATCH, OPTIONS`
+ - `Access-Control-Allow-Origin: *`
+ - `Access-Control-Allow-Methods: GET, POST, PUT, DELETE, PATCH, OPTIONS`
 
 **Disabling OPTIONS handling:**
 
@@ -181,11 +198,13 @@ mappings:
 ```
 
 > [!NOTE]
-> UNCORS adds standard CORS headers to all responses. Custom headers specified here will override the defaults.
+> UNCORS adds standard CORS headers to all responses. Custom headers specified
+> here will override the defaults.
 
 ### Protocol Scheme Mapping
 
-UNCORS supports flexible protocol scheme mapping, allowing requests to be redirected between HTTP and HTTPS or to preserve the original scheme.
+UNCORS supports flexible protocol scheme mapping, allowing requests to be
+redirected between HTTP and HTTPS or to preserve the original scheme.
 
 **HTTP to HTTPS mapping:**
 
@@ -205,7 +224,8 @@ mappings:
 
 **Scheme-agnostic mapping:**
 
-Using `//` as the scheme creates a mapping that matches both HTTP and HTTPS requests.
+Using `//` as the scheme creates a mapping that matches both HTTP and HTTPS
+requests.
 
 Redirect all requests to HTTPS:
 
@@ -224,11 +244,16 @@ mappings:
 ```
 
 > [!NOTE]
-> HTTPS mappings require valid SSL/TLS certificates. See [HTTPS Configuration](#https-configuration) for setup instructions.
+> HTTPS mappings require valid SSL/TLS certificates. See [HTTPS
+> Configuration](#https-configuration) for setup instructions.
 
 ### Named Placeholder Mapping
 
-UNCORS supports named placeholders in host mappings for flexible domain matching. A placeholder is written as `{name}` and matches any sequence of characters in that hostname segment (excluding `.` and `/`). Using explicit names makes multi-placeholder mappings self-documenting and allows each placeholder to be referenced by name in the target URL.
+UNCORS supports named placeholders in host mappings for flexible domain
+matching. A placeholder is written as `{name}` and matches any sequence of
+characters in that hostname segment (excluding `.` and `/`). Using explicit
+names makes multi-placeholder mappings self-documenting and allows each
+placeholder to be referenced by name in the target URL.
 
 **Example 1: Static target with placeholder source**
 
@@ -238,7 +263,8 @@ mappings:
     to: https://github.com
 ```
 
-All requests matching the `{repo}.local.com` pattern on port 8080 are forwarded to the same target:
+All requests matching the `{repo}.local.com` pattern on port 8080 are forwarded
+to the same target:
 
 | Local request                           | Target request                  |
 | --------------------------------------- | ------------------------------- |
@@ -255,7 +281,8 @@ mappings:
     to: https://{repo}.github.com
 ```
 
-The value captured by `{repo}` from the source URL is substituted into the target URL:
+The value captured by `{repo}` from the source URL is substituted into the
+target URL:
 
 | Local request                           | Target request                       |
 | --------------------------------------- | ------------------------------------ |
@@ -272,7 +299,8 @@ mappings:
     to: https://{service}.{env}.api.com
 ```
 
-Each placeholder is matched and substituted **by name**, so the order in source and target can differ:
+Each placeholder is matched and substituted **by name**, so the order in source
+and target can differ:
 
 | Local request                      | Target request                    |
 | ---------------------------------- | --------------------------------- |
@@ -281,11 +309,13 @@ Each placeholder is matched and substituted **by name**, so the order in source 
 | `http://staging.users.local.com`   | `https://users.staging.api.com`   |
 
 > [!NOTE]
-> Every placeholder name in a `from` URL must be unique. Using the same name twice (e.g., `{client}.{client}.com`) is a configuration error.
+> Every placeholder name in a `from` URL must be unique. Using the same name twice
+> (e.g., `{client}.{client}.com`) is a configuration error.
 
 ### Simplified Syntax
 
-For basic mappings without mocking or static file serving, use the shorthand syntax:
+For basic mappings without mocking or static file serving, use the shorthand
+syntax:
 
 ```yaml
 mappings:
@@ -306,11 +336,16 @@ mappings:
 ```
 
 > [!WARNING]
-> Domain mappings only work for hosts defined in your system's hosts file. A placeholder mapping like `http://{name}.local.com` will not intercept all internet traffic - only requests to domains explicitly configured in your hosts file.
+> Domain mappings only work for hosts defined in your system's hosts file. A
+> placeholder mapping like `http://{name}.local.com` will not intercept all
+> internet traffic - only requests to domains explicitly configured in your hosts
+> file.
 
 ## HAR Recording
 
-UNCORS can record all proxied traffic to an [HTTP Archive (HAR 1.2)](https://w3c.github.io/web-performance/specs/HAR/Overview.html) file per mapping. The file can be opened in browser DevTools, Postman, or any HAR viewer.
+UNCORS can record all proxied traffic to an [HTTP Archive (HAR
+1.2)](https://w3c.github.io/web-performance/specs/HAR/Overview.html) file per
+mapping. The file can be opened in browser DevTools, Postman, or any HAR viewer.
 
 **Shorthand** - pass the output file path as a string:
 
@@ -332,23 +367,26 @@ mappings:
       capture-secure-headers: false   # default: false
 ```
 
-| Property                 | Type    | Default | Description                                                   |
-| ------------------------ | ------- | ------- | ------------------------------------------------------------- |
-| `file`                   | string  | -       | Output `.har` file path. Collector is disabled when empty.    |
+| Property                 | Type    | Default | Description                                                                                       |
+| ------------------------ | ------- | ------- | ------------------------------------------------------------------------------------------------- |
+| `file`                   | string  | -       | Output `.har` file path. Collector is disabled when empty.                                        |
 | `capture-secure-headers` | boolean | `false` | Include auth/cookie headers in the recording (see [HAR Collector](HAR-Collector#secure-headers)). |
 
 > [!WARNING]
-> Enabling `capture-secure-headers` writes tokens and cookies to disk in plain text. Never commit such files to version control.
+> Enabling `capture-secure-headers` writes tokens and cookies to disk in plain
+> text. Never commit such files to version control.
 
 See [HAR Collector](HAR-Collector) for the full reference.
 
 ## HTTPS Configuration
 
-UNCORS supports HTTPS for both incoming requests and upstream connections using auto-generated certificates.
+UNCORS supports HTTPS for both incoming requests and upstream connections using
+auto-generated certificates.
 
 ### Auto-Generated Certificates
 
-UNCORS automatically generates and signs TLS certificates on-the-fly using a local Certificate Authority (CA).
+UNCORS automatically generates and signs TLS certificates on-the-fly using a
+local Certificate Authority (CA).
 
 **Setup:**
 
@@ -365,16 +403,17 @@ uncors generate-certs --force
 
 This creates a CA certificate in `~/.config/uncors/`:
 
-- `ca.crt` - CA certificate (add to system trust store)
-- `ca.key` - CA private key
+ - `ca.crt` - CA certificate (add to system trust store)
+ - `ca.key` - CA private key
 
 **Trust the CA certificate:**
 
 After generating, add `ca.crt` to your system's trusted certificates:
 
-- **macOS**: Double-click `ca.crt` and add to Keychain Access
-- **Linux**: Copy to `/usr/local/share/ca-certificates/` and run `sudo update-ca-certificates`
-- **Windows**: Import via Certificate Manager (certmgr.msc)
+ - **macOS**: Double-click `ca.crt` and add to Keychain Access
+ - **Linux**: Copy to `/usr/local/share/ca-certificates/` and run
+   `sudo update-ca-certificates`
+ - **Windows**: Import via Certificate Manager (certmgr.msc)
 
 **HTTPS mapping:**
 
@@ -386,10 +425,12 @@ mappings:
 ```
 
 > [!TIP]
-> Auto-generated certificates are cached in memory and regenerated only when needed.
+> Auto-generated certificates are cached in memory and regenerated only when
+> needed.
 
 > [!NOTE]
-> HTTPS server functionality is only activated when at least one mapping uses the `https://` scheme. Each mapping specifies its own port in the `from` URL.
+> HTTPS server functionality is only activated when at least one mapping uses the
+> `https://` scheme. Each mapping specifies its own port in the `from` URL.
 
 ## Proxy Configuration
 
@@ -397,16 +438,17 @@ UNCORS supports routing upstream requests through an HTTP/HTTPS proxy server.
 
 ### Automatic Proxy Detection
 
-UNCORS automatically detects and uses system proxy settings from environment variables:
+UNCORS automatically detects and uses system proxy settings from environment
+variables:
 
-- `HTTP_PROXY` / `http_proxy`
-- `HTTPS_PROXY` / `https_proxy`
-- `NO_PROXY` / `no_proxy`
+ - `HTTP_PROXY` / `http_proxy`
+ - `HTTPS_PROXY` / `https_proxy`
+ - `NO_PROXY` / `no_proxy`
 
 Environment variable values can be specified as:
 
-- Full URL: `http://proxy.example.com:8080`
-- Host and port: `proxy.example.com:8080` (assumes HTTP)
+ - Full URL: `http://proxy.example.com:8080`
+ - Host and port: `proxy.example.com:8080` (assumes HTTP)
 
 ### Explicit Proxy Configuration
 

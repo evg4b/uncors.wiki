@@ -1,29 +1,34 @@
-The script handler allows you to implement custom request handling logic using Lua scripts. This provides maximum flexibility for generating dynamic responses, implementing custom business logic, or creating complex API simulations during development and testing.
+The script handler allows you to implement custom request handling logic using
+Lua scripts. This provides maximum flexibility for generating dynamic responses,
+implementing custom business logic, or creating complex API simulations during
+development and testing.
 
 ## Table of Contents
 
-- [Key Features](#key-features)
-- [Request Matching](#request-matching)
-- [Script Configuration](#script-configuration)
-- [Request Object](#request-object)
-- [Response Object](#response-object)
-- [Available Libraries](#available-libraries)
-- [Complete Examples](#complete-examples)
-- [CORS Headers](#cors-headers)
-- [Error Handling](#error-handling)
-- [Tips and Best Practices](#tips-and-best-practices)
-- [Comparison with Mock Handler](#comparison-with-mock-handler)
+ - [Key Features](#key-features)
+ - [Request Matching](#request-matching)
+ - [Script Configuration](#script-configuration)
+ - [Request Object](#request-object)
+ - [Response Object](#response-object)
+ - [Available Libraries](#available-libraries)
+ - [Complete Examples](#complete-examples)
+ - [CORS Headers](#cors-headers)
+ - [Error Handling](#error-handling)
+ - [Tips and Best Practices](#tips-and-best-practices)
+ - [Comparison with Mock Handler](#comparison-with-mock-handler)
 
 ## Key Features
 
-- **Inline or file-based scripts**: Define script code directly in configuration or load from external files
-- **Request access**: Full access to request properties (method, URL, headers, body, query parameters)
-- **Response control**: Set status codes, headers, and body content from script
-- **Standard libraries**: Use math, string, table, OS, and JSON libraries
-- **Path-based matching**: Define which URLs to handle with scripts
-- **Method-specific**: Target specific HTTP methods (GET, POST, etc.)
-- **Query parameter filtering**: Match requests with specific query strings
-- **Header matching**: Filter by HTTP headers
+ - **Inline or file-based scripts**: Define script code directly in
+   configuration or load from external files
+ - **Request access**: Full access to request properties (method, URL, headers,
+   body, query parameters)
+ - **Response control**: Set status codes, headers, and body content from script
+ - **Standard libraries**: Use math, string, table, OS, and JSON libraries
+ - **Path-based matching**: Define which URLs to handle with scripts
+ - **Method-specific**: Target specific HTTP methods (GET, POST, etc.)
+ - **Query parameter filtering**: Match requests with specific query strings
+ - **Header matching**: Filter by HTTP headers
 
 **Configuration structure:**
 
@@ -61,7 +66,8 @@ path: /users/{id}             # Variable segment
 path: /posts/{postId}/data    # Multiple variables
 ```
 
-Variable segments (e.g., `{id}`) match any value in that position. A request to `/users/123` matches `/users/{id}`.
+Variable segments (e.g., `{id}`) match any value in that position. A request to
+`/users/123` matches `/users/{id}`.
 
 ### Method (Optional)
 
@@ -108,7 +114,7 @@ Define the script to execute when a request is matched.
 | `script` | string | Conditional\* | Inline script code             |
 | `file`   | string | Conditional\* | Path to file containing script |
 
-**\*Either `script` or `file` must be specified, but not both.**
+***Either `script` or `file` must be specified, but not both.**
 
 ### Inline Script
 
@@ -211,7 +217,9 @@ end
 
 #### Path Parameters
 
-Path parameters are extracted from the URL route pattern using wildcards (`{param}`). For example, if your route is `/users/{id}/posts/{postId}`, you can access these parameters:
+Path parameters are extracted from the URL route pattern using wildcards
+(`{param}`). For example, if your route is `/users/{id}/posts/{postId}`, you can
+access these parameters:
 
 ```lua
 local userId = request.path_params["id"]
@@ -275,14 +283,16 @@ The `response` object controls the HTTP response returned to the client.
 | --------- | ----- | ---------- | ------------------------------------------------ |
 | `headers` | table | Read/Write | Response headers (table with string keys/values) |
 
-**Note:** `response.status` and `response.body` are not accessible as properties. Use methods instead:
+**Note:** `response.status` and `response.body` are not accessible as
+properties. Use methods instead:
 
-- Use `response:WriteHeader(code)` to set status
-- Use `response:Write(data)` or `response:WriteString(str)` to write body
+ - Use `response:WriteHeader(code)` to set status
+ - Use `response:Write(data)` or `response:WriteString(str)` to write body
 
 ### Response API
 
-The script handler provides a method-based API that mirrors Go's `http.ResponseWriter` interface:
+The script handler provides a method-based API that mirrors Go's
+`http.ResponseWriter` interface:
 
 ```lua
 -- Set headers (table access)
@@ -297,23 +307,29 @@ response:WriteString('{"message": "Hello"}')
 
 **Key points:**
 
-- **Headers**: Direct table access (`response.headers["Name"] = "value"`)
-- **Status & Body**: Method-based only (`response:WriteHeader()`, `response:Write()`, `response:WriteString()`)
-- **Cannot read**: `response.status` and `response.body` return `nil` if read
+ - **Headers**: Direct table access (`response.headers["Name"] = "value"`)
+ - **Status & Body**: Method-based only (`response:WriteHeader()`,
+   `response:Write()`, `response:WriteString()`)
+ - **Cannot read**: `response.status` and `response.body` return `nil` if read
 
 #### Internal Architecture
 
 **ZERO BUFFERING - Direct Write to HTTP Connection:**
 
-All Lua operations write **directly** to Go's `http.ResponseWriter` without any intermediate buffering:
+All Lua operations write **directly** to Go's `http.ResponseWriter` without any
+intermediate buffering:
 
-- **True streaming**: Data flows immediately to the HTTP connection during script execution
-- **No buffering**: No intermediate storage - what you write in Lua goes straight to the network
-- **Go semantics**: Same rules as Go's `http.ResponseWriter`:
-  - Headers must be set before first write
-  - `WriteHeader()` can only be called once
-  - Headers cannot be modified after first write to body
-- **User responsibility**: You must call methods in correct order (headers → WriteHeader → Write)
+ - **True streaming**: Data flows immediately to the HTTP connection during
+   script execution
+ - **No buffering**: No intermediate storage - what you write in Lua goes
+   straight to the network
+ - **Go semantics**: Same rules as Go's `http.ResponseWriter`:
+   
+    - Headers must be set before first write
+    - `WriteHeader()` can only be called once
+    - Headers cannot be modified after first write to body
+ - **User responsibility**: You must call methods in correct order (headers →
+   WriteHeader → Write)
 
 ```
 Lua Script                   Go Runtime              Network
@@ -325,10 +341,11 @@ response:WriteHeader(200) → writer.WriteHeader() → HTTP Headers Sent
 
 #### Important Notes
 
-⚠️ **No direct assignment**: Cannot assign to `response.status` or `response.body` (silently ignored)
-⚠️ **Cannot read**: `response.status` and `response.body` return `nil` if read
-⚠️ **Order matters**: Call methods in correct HTTP order or behavior is undefined
-⚠️ **Auto-header**: If you write body without calling `WriteHeader()`, status 200 is sent automatically
+⚠️ **No direct assignment**: Cannot assign to `response.status` or
+`response.body` (silently ignored) ⚠️ **Cannot read**: `response.status` and
+`response.body` return `nil` if read ⚠️ **Order matters**: Call methods in
+correct HTTP order or behavior is undefined ⚠️ **Auto-header**: If you write
+body without calling `WriteHeader()`, status 200 is sent automatically
 
 ### Go-style Methods
 
@@ -790,7 +807,8 @@ scripts:
 
 ## CORS Headers
 
-CORS headers are automatically added to all script responses. You can override them by setting custom header values in your script:
+CORS headers are automatically added to all script responses. You can override
+them by setting custom header values in your script:
 
 ```lua
 -- CORS headers are added automatically, but you can override them
@@ -801,13 +819,15 @@ response.headers["Access-Control-Allow-Headers"] = "Content-Type, Authorization"
 
 ## Error Handling
 
-If your script encounters an error, the handler will return a 500 Internal Server Error response automatically. Common errors include:
+If your script encounters an error, the handler will return a 500 Internal
+Server Error response automatically. Common errors include:
 
-- **Script not defined**: Neither `script` nor `file` is specified
-- **Both script and file defined**: Only one should be specified
-- **File not found**: The specified script file doesn't exist
-- **Script syntax error**: Invalid script syntax in your script
-- **Script runtime error**: Error during script execution (e.g., accessing nil values)
+ - **Script not defined**: Neither `script` nor `file` is specified
+ - **Both script and file defined**: Only one should be specified
+ - **File not found**: The specified script file doesn't exist
+ - **Script syntax error**: Invalid script syntax in your script
+ - **Script runtime error**: Error during script execution (e.g., accessing nil
+   values)
 
 **Best practices:**
 
@@ -835,19 +855,31 @@ end
 
 ## Tips and Best Practices
 
-1. **Keep scripts simple**: scripts are executed for each request, so keep logic lightweight
-2. **Use file-based scripts for complex logic**: Easier to test and maintain
-3. **Validate input**: Always validate query parameters and headers before using them
-4. **Set Content-Type**: Always set the appropriate Content-Type header for your response
-5. **Handle errors gracefully**: Check for nil values and provide meaningful error messages
-6. **Use libraries**: Leverage math, string, and table libraries for common operations
-7. **Test scripts separately**: scripts can be tested independently before integration
-8. **Escape JSON strings**: Be careful with quotes when building JSON strings dynamically
-9. **⚠️ CRITICAL: Follow HTTP order**: Set headers → WriteHeader → Write body. Headers cannot be modified after first write!
-10. **Use methods for status/body**: Cannot assign to `response.status` or `response.body` directly - use methods
-11. **Cannot read status/body**: `response.status` and `response.body` return `nil` if read
-12. **Streaming-ready**: Every write goes directly to network - perfect for streaming responses
-13. **Performance**: Zero buffering means minimal memory usage and immediate data transmission
+ 1. **Keep scripts simple**: scripts are executed for each request, so keep
+     logic lightweight
+ 2. **Use file-based scripts for complex logic**: Easier to test and maintain
+ 3. **Validate input**: Always validate query parameters and headers before
+     using them
+ 4. **Set Content-Type**: Always set the appropriate Content-Type header for
+     your response
+ 5. **Handle errors gracefully**: Check for nil values and provide meaningful
+     error messages
+ 6. **Use libraries**: Leverage math, string, and table libraries for common
+     operations
+ 7. **Test scripts separately**: scripts can be tested independently before
+     integration
+ 8. **Escape JSON strings**: Be careful with quotes when building JSON strings
+     dynamically
+ 9. **⚠️ CRITICAL: Follow HTTP order**: Set headers → WriteHeader → Write body.
+     Headers cannot be modified after first write!
+ 10. **Use methods for status/body**: Cannot assign to `response.status` or
+     `response.body` directly - use methods
+ 11. **Cannot read status/body**: `response.status` and `response.body` return
+     `nil` if read
+ 12. **Streaming-ready**: Every write goes directly to network - perfect for
+     streaming responses
+ 13. **Performance**: Zero buffering means minimal memory usage and immediate
+     data transmission
 
 ## Comparison with Mock Handler
 
@@ -862,13 +894,13 @@ end
 
 Choose the **Script Handler** when you need:
 
-- Custom business logic
-- Request-dependent responses
-- Complex data transformations
-- Conditional responses based on request data
+ - Custom business logic
+ - Request-dependent responses
+ - Complex data transformations
+ - Conditional responses based on request data
 
 Choose the **Mock Handler** when you need:
 
-- Simple static responses
-- Quick fake data generation
-- No custom logic required
+ - Simple static responses
+ - Quick fake data generation
+ - No custom logic required
